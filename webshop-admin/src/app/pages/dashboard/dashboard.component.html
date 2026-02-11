@@ -1,0 +1,78 @@
+﻿<div class="dashboard-container">
+  <h1>Dashboard</h1>
+
+  <div *ngIf="loading" class="loading">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading && stats" class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-icon class="stat-icon customers">people</mat-icon>
+      <div class="stat-content">
+        <h3>Total Customers</h3>
+        <p class="stat-number">{{ stats.total_customers }}</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-icon class="stat-icon orders">shopping_cart</mat-icon>
+      <div class="stat-content">
+        <h3>Total Orders</h3>
+        <p class="stat-number">{{ stats.total_orders }}</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-icon class="stat-icon revenue">attach_money</mat-icon>
+      <div class="stat-content">
+        <h3>Total Revenue</h3>
+        <p class="stat-number">{{ stats.total_revenue }} Ft</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-icon class="stat-icon recent">schedule</mat-icon>
+      <div class="stat-content">
+        <h3>Recent Orders</h3>
+        <p class="stat-number">{{ stats.recent_orders.length }}</p>
+      </div>
+    </mat-card>
+  </div>
+
+  <mat-card *ngIf="!loading && stats" class="recent-orders">
+    <h2>Recent Orders</h2>
+    <table mat-table [dataSource]="stats.recent_orders" class="mat-elevation-z0">
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>Order #</th>
+        <td mat-cell *matCellDef="let order">{{ order.id }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="customer">
+        <th mat-header-cell *matHeaderCellDef>Customer</th>
+        <td mat-cell *matCellDef="let order">{{ order.customer_name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef>Date</th>
+        <td mat-cell *matCellDef="let order">{{ order.created_at }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="amount">
+        <th mat-header-cell *matHeaderCellDef>Amount</th>
+        <td mat-cell *matCellDef="let order">{{ order.total_amount }} Ft</td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let order">
+          <span class="status-badge" [class.paid]="order.payment_status === 'completed'">
+            {{ order.payment_status }}
+          </span>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </mat-card>
+</div>

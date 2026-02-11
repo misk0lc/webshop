@@ -1,0 +1,31 @@
+<mat-toolbar color="primary" *ngIf="isAuthenticated()">
+  <span class="logo">🛒 WebShop Admin</span>
+  
+  <nav class="nav-menu">
+    <a mat-button routerLink="/dashboard" routerLinkActive="active">
+      <mat-icon>dashboard</mat-icon>
+      Dashboard
+    </a>
+    <a mat-button routerLink="/customers" routerLinkActive="active">
+      <mat-icon>people</mat-icon>
+      Customers
+    </a>
+    <a mat-button routerLink="/products" routerLinkActive="active">
+      <mat-icon>inventory_2</mat-icon>
+      Products
+    </a>
+    <a mat-button routerLink="/orders" routerLinkActive="active">
+      <mat-icon>shopping_cart</mat-icon>
+      Orders
+    </a>
+  </nav>
+
+  <span class="spacer"></span>
+
+  <div class="user-section" *ngIf="user$ | async as user">
+    <span class="user-name">{{ user.name }}</span>
+    <button mat-icon-button (click)="logout()">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>

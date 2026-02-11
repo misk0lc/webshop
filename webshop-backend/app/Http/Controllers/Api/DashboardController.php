@@ -42,8 +42,8 @@ class DashboardController extends Controller
             });
 
         return response()->json([
-            'customers_count' => $customersCount,
-            'orders_count' => $ordersCount,
+            'total_customers' => $customersCount,
+            'total_orders' => $ordersCount,
             'total_revenue' => number_format($totalRevenue, 2, '.', ''),
             'recent_orders' => $recentOrders,
         ]);

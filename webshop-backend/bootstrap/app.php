@@ -12,7 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Using Bearer token authentication, not stateful (cookie-based)
+        // So we don't need EnsureFrontendRequestsAreStateful middleware
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
