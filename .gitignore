@@ -1,0 +1,35 @@
+# Laravel Backend
+webshop-backend/vendor/
+webshop-backend/node_modules/
+webshop-backend/.env
+webshop-backend/storage/*.key
+webshop-backend/storage/framework/cache/*
+webshop-backend/storage/framework/sessions/*
+webshop-backend/storage/framework/views/*
+webshop-backend/storage/logs/*
+webshop-backend/bootstrap/cache/*
+webshop-backend/database/*.sqlite
+webshop-backend/database/*.sqlite-journal
+webshop-backend/public/hot
+webshop-backend/public/storage
+webshop-backend/.phpunit.result.cache
+webshop-backend/Homestead.json
+webshop-backend/Homestead.yaml
+
+# Angular Frontend
+webshop-frontend/node_modules/
+webshop-frontend/dist/
+webshop-frontend/.angular/
+webshop-frontend/.vscode/
+webshop-frontend/*.log
+webshop-frontend/.DS_Store
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
